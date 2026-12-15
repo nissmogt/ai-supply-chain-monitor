@@ -12,9 +12,16 @@ It auto-updates every Monday and Friday after the US close (hopefully) and was b
 
 - `index.html` — the page, exactly as deployed.
   Plain HTML with no build step; it reads the JSON in `data/aisc/` straight from this repo over raw.githubusercontent.com.
-- `scripts/aisc_update.py` — installs a week's snapshot and brief and rebuilds the manifest. It refuses malformed dates, unknown tickers, and any week where fewer than half the companies carry a market cap.
+- `scripts/aisc_update.py` — installs a run's snapshot, brief and G20 items and rebuilds the manifest. It refuses malformed dates, unknown tickers, and any week where fewer than half the companies carry a market cap.
 - `data/aisc/` — the Monday and Friday JSON snapshots, with the data contract in `data/aisc/README.md`.
   The live site reads these files directly, so a merge here is live within about five minutes.
+
+## Tests
+
+```sh
+python3 -I -m unittest discover -s tests -t .
+python3 -I scripts/check_manifest.py
+```
 
 ## Publishing
 

@@ -11,7 +11,8 @@ A run is live about five minutes after its pull request merges into `main`.
 | `universe.json` | The companies tracked: ticker, name, short name, layer, exchange, one-line role. Changes rarely. |
 | `snapshots/<date>.json` | One run of market values, keyed by ticker. `date` is the market close the figures reflect. Runs land on Monday (week open) and Friday (week close). |
 | `briefs/<date>.json` | One run of written items, with sources. |
-| `manifest.json` | Generated. Lists available dates and precomputes per-run totals for the trend chart. |
+| `g20/<run_date>.json` | One run's G20 energy and critical-minerals items. `items: []` means checked, nothing new. No file means not checked. |
+| `manifest.json` | Generated. Lists available dates, precomputes per-run totals for the trend chart and carries the newest 60 G20 items. |
 
 Never hand-edit `manifest.json` — `scripts/aisc_update.py` rebuilds it from
 whatever snapshots and briefs are on disk.
@@ -46,6 +47,26 @@ whatever snapshots and briefs are on disk.
 `networking-optics`, `compute`, `memory`, `foundry`, `packaging`, `substrates`,
 `equipment`, `materials`, `eda-ip`, `energy`, `power-cooling`, `policy`.
 
+```jsonc
+// g20/<run_date>.json
+{
+  "schema": 1, "run_date": "2026-12-15", "retrieved_utc": "2026-12-15T22:30:00Z",
+  "items": [{ "id": "2026-12-15-doral-declaration-energy", "date": "2026-12-15",
+              "published": "2026-12-15", "headline": "…", "summary": "…",
+              "topic": "energy", "source_type": "leaders-declaration", "parties": ["G20"],
+              "source_name": "White House", "source_url": "https://…" }]
+}
+
+// manifest.json g20 block, always present
+"g20": { "schema": 1, "checked": "2026-12-15", "files": 1, "items_total": 6,
+         "truncated": 0, "items": [ /* newest first by date, then id */ ] }
+```
+
+G20 `topic` is `energy` or `critical-minerals`. `source_type` is one of `leaders-declaration`, `ministerial-outcome`, `government-release`, `joint-statement`, `news`.
+`parties` holds `G20` or two-letter country codes. `date` and `published` are calendar dates where the issuer published. `retrieved_utc` is UTC.
+`id` is the dedupe key. The same `id` in two files must match exactly. `checked: null` means no G20 file exists yet.
+Every `source_url` must be https.
+
 A company row keeps its own `as_of`. When it is more than three days older than
 the snapshot's, the page flags that row as a stale quote rather than hiding it.
 A missing value is `null`, never a carried-forward number.
@@ -54,7 +75,7 @@ A missing value is `null`, never a carried-forward number.
 
 ```sh
 git checkout -b aisc-<date> main
-scripts/aisc_update.py --snapshot new-snapshot.json --brief new-brief.json
+scripts/aisc_update.py --snapshot new-snapshot.json --brief new-brief.json --g20 new-g20.json
 git add data/aisc && git commit -m "aisc: <date>" && git push origin aisc-<date>
 ```
 

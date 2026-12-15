@@ -141,6 +141,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 1px dash
 .items li .meta { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; font-size: 12px; color: var(--fg-3); }
 .chip { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; color: var(--fg-2); text-transform: lowercase; }
 .chip i { width: 8px; height: 8px; display: inline-block; background: var(--c, var(--fg-3)); }
+#g20 .meta .src { text-transform: lowercase; }
 .movers { display: grid; gap: 6px; }
 .movers h4 { margin: 0; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--fg-3); }
 .movers .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0 20px; }
@@ -239,6 +240,7 @@ details .brief { padding: 4px 0 14px; }
     <div class="prompt cursor" id="prompt">./aisc-mon --snapshot latest</div>
     <nav class="jump" aria-label="Sections">
       <a href="#week">this run</a>
+      <a href="#g20">g20</a>
       <a href="#stack">the stack</a>
       <a href="#trend">trend</a>
       <a href="#archive">archive</a>
@@ -262,6 +264,10 @@ details .brief { padding: 4px 0 14px; }
 
   <section class="box" id="week"><span class="legend">tail -n 12 week.log</span>
     <div class="brief" id="brief"><p class="note">the brief appears here after the first refresh</p></div>
+  </section>
+
+  <section class="box" id="g20"><span class="legend" id="g20-legend">grep -iE 'energy|minerals' g20.log</span>
+    <div class="brief" id="g20-box"><p class="note">g20 energy and critical-minerals items appear here after the first refresh</p></div>
   </section>
 
   <section class="box" id="stack"><span class="legend">tree -L 2 stack/</span>
@@ -496,10 +502,39 @@ details .brief { padding: 4px 0 14px; }
     return '<span class="chip"><i style="--c:' + (t ? 'var(' + t.tok + ')' : 'var(--fg-3)') + '"></i>' + esc(l ? l.name : layerId) + '</span>';
   }
 
+  function safeUrl(u) {
+    if (typeof u !== 'string' || u.length > 500) return '';
+    try { const x = new URL(u); return x.protocol === 'https:' && x.hostname ? x.href : ''; } catch (e) { return ''; }
+  }
+
+  const G20_TOPICS = { 'energy': '--t5', 'critical-minerals': '--t4' };
+  function renderG20(g) {
+    const box = $('g20-box');
+    if (!g || !Array.isArray(g.items)) { box.innerHTML = '<p class="note">g20 feed not published yet</p>'; return; }
+    if (g.checked) $('g20-legend').textContent = "grep -iE 'energy|minerals' g20.log  # checked " + fmtDate(g.checked, true);
+    const intro = '<p class="intro">G20 declarations, ministerial outcomes and member-government releases on energy and critical minerals, newest first.</p>';
+    if (!g.items.length) { box.innerHTML = intro + '<p class="note">no g20 items on file' + (g.checked ? ' · checked ' + esc(fmtDate(g.checked, true)) : '') + '</p>'; return; }
+    const rows = g.items.map(it => {
+      const u = safeUrl(it.source_url);
+      const src = u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' + esc(it.source_name || 'source') + '</a>' : esc(it.source_name || '');
+      const tok = G20_TOPICS[it.topic] || '--fg-3';
+      const parties = Array.isArray(it.parties) ? it.parties.map(esc).join(' ') : '';
+      return '<li><div class="h">' + esc(it.headline) + '</div><p>' + esc(it.summary) + '</p><div class="meta">'
+        + (it.date ? '<span class="mono">[' + esc(fmtDate(it.date, true)) + ']</span>' : '')
+        + '<span class="chip"><i style="--c:var(' + tok + ')"></i>' + esc(it.topic) + '</span>'
+        + (it.source_type ? '<span class="mono src">' + esc(String(it.source_type).replace(/-/g, ' ')) + '</span>' : '')
+        + (parties ? '<span class="mono">' + parties + '</span>' : '')
+        + (src ? '<span>' + src + '</span>' : '') + '</div></li>';
+    }).join('');
+    const more = g.truncated > 0 ? '<p class="note">showing ' + g.items.length + ' of ' + esc(g.items_total) + '</p>' : '';
+    box.innerHTML = intro + '<ul class="items">' + rows + '</ul>' + more;
+  }
+
   function briefHTML(b, m, withMovers) {
     const items = (b.items || []).map(it => {
       const cos = (it.companies || []).map(esc).join(' ');
-      const src = it.source_url ? '<a href="' + esc(it.source_url) + '" target="_blank" rel="noopener">' + esc(it.source_name || 'source') + '</a>' : esc(it.source_name || '');
+      const u = safeUrl(it.source_url);
+      const src = u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' + esc(it.source_name || 'source') + '</a>' : esc(it.source_name || '');
       return '<li><div class="h">' + esc(it.headline) + '</div><p>' + esc(it.summary) + '</p><div class="meta">' + (it.date ? '<span class="mono">[' + esc(fmtDate(it.date, false)) + ']</span>' : '') + chipFor(it.layer) + (cos ? '<span class="mono">' + cos + '</span>' : '') + (src ? '<span>' + src + '</span>' : '') + '</div></li>';
     }).join('');
     let movers = '';
@@ -669,6 +704,7 @@ details .brief { padding: 4px 0 14px; }
       const entries = manifest.briefs || [];
       const latestBrief = entries.length ? await getJSON('briefs/' + entries[0].date + '.json').catch(() => null) : null;
       const history = manifest.history || [];
+      try { renderG20(manifest.g20); } catch (e) { $('g20-box').innerHTML = '<p class="note">could not show the g20 items</p>'; }
       const show = async () => {
         const snaps = [await snap(all[0])];
         if (mode.date) snaps.push(await snap(mode.date));
