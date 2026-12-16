@@ -1,0 +1,29 @@
+{
+ "files": {
+  "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "test_aisc_update.py": "f3c493915c7d06bee1a065f6923ba8c1b646f46ea4505622fe1b1f9f4b5ed4ec",
+  "test_hygiene.py": "1256a4b46a204004a83bdc6c99394ebcaf9f273341b0926b06594f9e2103ba7d"
+ },
+ "schema": 1,
+ "tests": {
+  "test_aisc_update.UpdateTests.test_bad_envelope_rejected": "040d52019aef18ce62aa2e77137efdfc41b93d5ec3222aa67d0258821fd36360",
+  "test_aisc_update.UpdateTests.test_bad_file_on_disk_fails_loudly": "e02221274a5caf57832b1ef3aa2250034bf67c6498ab56b2dc5ce824204205d8",
+  "test_aisc_update.UpdateTests.test_bad_g20_blocks_snapshot_install": "94efefea0c4d6447f8b90b5e3920e1f15dcc47bb9c626304fc1cbb5d8663ba8d",
+  "test_aisc_update.UpdateTests.test_bad_inputs_exit_nonzero_and_write_nothing": "b88d11e7a6fea698f74004baf1fca8d2d7010e51bd7170a0cf63690e58a9d2e3",
+  "test_aisc_update.UpdateTests.test_brief_with_https_source_url_accepted": "19a0036fa8ae32e4f2caa72e6bc441c0f8f2355d27667dc8e29b42f7ca64404a",
+  "test_aisc_update.UpdateTests.test_brief_with_unsafe_source_url_refused": "7a9b5789e7750c22339e3af38a5b31e4f7fcd2df970a95bab8e3b05578a8bb3a",
+  "test_aisc_update.UpdateTests.test_cap_and_truncated_reconcile": "2d728b8ea00711e38f8b869765edf5159e0e68f34b123c697d9a5e8a0eed09e2",
+  "test_aisc_update.UpdateTests.test_changed_file_for_same_run_refused": "7f8d4b99c37451417567a5c58797a794f95189bb7106b1e7462ef061b8e96700",
+  "test_aisc_update.UpdateTests.test_conflicting_duplicate_dies": "b79ba45dbe8c4dbe363c309321c3c40d1b6c0afbeeb7082e165f8a1d82ed8635",
+  "test_aisc_update.UpdateTests.test_cross_file_duplicate_counted": "2b8d273e4a287f3b6274d875fb5f5ac2c8effd8315834329ce0cda4b0a301f60",
+  "test_aisc_update.UpdateTests.test_empty_items_sets_checked": "336a330112605bd56b16dc6a3fb7cfa57e6da43f471cf5d505502e32900e670e",
+  "test_aisc_update.UpdateTests.test_file_name_must_match_run_date": "6932062c2bfee8e60a7212c9fe7f76ac4aea4609eb8dd6efc3332721b22b7abf",
+  "test_aisc_update.UpdateTests.test_items_ordered_newest_first": "ed10c2ddbf036205ba502a48431981fa7517d324f80eb441235e510b573c5b55",
+  "test_aisc_update.UpdateTests.test_no_g20_dir_gives_empty_block": "cd40458145802c4ca7647db40734ed22ebd1c0e9f5a88ce66150f7db0dacbf7c",
+  "test_aisc_update.UpdateTests.test_real_data_legacy_keys_unchanged": "bdff607c28df69a271bceb50197ec0383008fd85e3b3cdb357c637299154f56b",
+  "test_aisc_update.UpdateTests.test_same_file_twice_is_noop": "28affa80ee6a217b998c186a2d19f76de4b886cdaf841e84cf2031cbf6026ae2",
+  "test_aisc_update.UpdateTests.test_valid_item_published": "03dc36a6ab26eadb29f4fb96c3403166c0b6d3df633ae0912953c6c2712ec47c",
+  "test_hygiene.HygieneTests.test_g20_files_never_hold_script_or_markup": "ae91f3c2a1c1ff6feb7b37416186236ea367157f87d20ef0aadf00aef92afee7",
+  "test_hygiene.HygieneTests.test_no_comments_in_python": "e052f76c7522095f73fa40a006454bb138c14d3e126ab1145789e5895c51684b"
+ }
+}

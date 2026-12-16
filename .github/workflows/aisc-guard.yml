@@ -21,7 +21,11 @@ jobs:
           echo "$changed"
           bad=$(echo "$changed" | grep -v '^data/aisc/' || true)
           if [ -n "$bad" ]; then echo "::error::Files outside data/aisc/ changed:"; echo "$bad"; exit 1; fi
-          modified=$(git diff --name-only --diff-filter=MDR "$base"..."$head" | grep -E '^data/aisc/(snapshots|briefs)/' || true)
-          if [ -n "$modified" ]; then echo "::error::Existing snapshots/briefs modified or deleted:"; echo "$modified"; exit 1; fi
+          modified=$(git diff --name-only --diff-filter=MDR "$base"..."$head" | grep -E '^data/aisc/(snapshots|briefs|g20)/' || true)
+          if [ -n "$modified" ]; then echo "::error::Existing snapshots/briefs/g20 modified or deleted:"; echo "$modified"; exit 1; fi
       - name: Validate data
         run: python3 -I scripts/aisc_update.py
+      - name: Tests
+        run: python3 -I -m unittest discover -s tests -t .
+      - name: Test manifest
+        run: python3 -I scripts/check_manifest.py

@@ -1,0 +1,36 @@
+[
+ {
+  "date": "2026-12-15",
+  "reason": "Initial tests for the update script, the g20 feed and code hygiene.",
+  "added": [
+   "test_aisc_update.UpdateTests.test_bad_envelope_rejected",
+   "test_aisc_update.UpdateTests.test_bad_file_on_disk_fails_loudly",
+   "test_aisc_update.UpdateTests.test_bad_g20_blocks_snapshot_install",
+   "test_aisc_update.UpdateTests.test_bad_inputs_exit_nonzero_and_write_nothing",
+   "test_aisc_update.UpdateTests.test_brief_with_https_source_url_accepted",
+   "test_aisc_update.UpdateTests.test_brief_with_unsafe_source_url_refused",
+   "test_aisc_update.UpdateTests.test_cap_and_truncated_reconcile",
+   "test_aisc_update.UpdateTests.test_changed_file_for_same_run_refused",
+   "test_aisc_update.UpdateTests.test_conflicting_duplicate_dies",
+   "test_aisc_update.UpdateTests.test_cross_file_duplicate_counted",
+   "test_aisc_update.UpdateTests.test_empty_items_sets_checked",
+   "test_aisc_update.UpdateTests.test_file_name_must_match_run_date",
+   "test_aisc_update.UpdateTests.test_items_ordered_newest_first",
+   "test_aisc_update.UpdateTests.test_no_g20_dir_gives_empty_block",
+   "test_aisc_update.UpdateTests.test_real_data_legacy_keys_unchanged",
+   "test_aisc_update.UpdateTests.test_same_file_twice_is_noop",
+   "test_aisc_update.UpdateTests.test_valid_item_published",
+   "test_hygiene.HygieneTests.test_g20_files_never_hold_script_or_markup",
+   "test_hygiene.HygieneTests.test_no_comments_in_python"
+  ],
+  "removed": [],
+  "changed": [],
+  "files_changed": [
+   "__init__.py",
+   "test_aisc_update.py",
+   "test_hygiene.py"
+  ],
+  "prev_manifest_sha256": null,
+  "manifest_sha256": "fd5aeace98d140d84897ebdcb557346bff15ef1860efabba2e33fe1dcf6b98c4"
+ }
+]
